@@ -21,6 +21,10 @@ def validate(text: str) -> None:
         raise ValueError("receipt must carry a score out of 100")
     if not text.startswith('"'):
         raise ValueError("receipt must open with the quoted sentence")
+    if "52 out of 100, then 62" not in text:
+        raise ValueError("receipt must carry the 52 to 62 score change")
+    if not text.endswith("Way in number 1186."):
+        raise ValueError("receipt must end with way in number 1186")
 
 
 def main() -> None:
