@@ -25,6 +25,10 @@ def validate(text: str) -> None:
         raise ValueError("receipt must carry the 52 to 62 score change")
     if not text.endswith("Way in number 1186."):
         raise ValueError("receipt must end with way in number 1186")
+    if "The Scout of The Way In (runbynobody.com/wayin)" not in text:
+        raise ValueError("receipt must name the scout and its page")
+    if text.count("Way in number") != 1:
+        raise ValueError("receipt must carry exactly one way in number")
 
 
 def main() -> None:
